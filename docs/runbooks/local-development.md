@@ -10,7 +10,8 @@
 
 - Python 3.11–3.13;
 - Git;
-- `curl` и доступ в интернет — только для загрузки исходных данных.
+- `curl` и доступ в интернет — только для загрузки исходных данных;
+- PostgreSQL 18.x — только для SQL-практики из раздела 6.
 
 Docker потребуется на следующих этапах и в текущий сценарий не входит.
 
@@ -137,6 +138,64 @@ sha256: 647d766df055a57a38051f6bf919a80037fe54e553f5bd02d073cf7e58008ba4
 [sample manifest](../data/samples/yellow_tripdata_2024-01-19.json). Сам файл sample является
 локальным генерируемым артефактом и не добавляется в Git.
 
+## 6. Локальная PostgreSQL-база для SQL-практики
+
+Учебная база `urbanflow_learning` со схемой `learning` не является canonical storage UrbanFlow:
+это локальный тренажёр для SQL. Скрипты не удаляют существующие базы и таблицы; повторная
+загрузка перезаписывает строки через `TRUNCATE`, а не дублирует их.
+
+Требуется запущенный PostgreSQL 18.x и рабочее подключение пользователем `postgres` к служебной
+БД `postgres`. Пароль передаётся при подключении и в репозиторий не сохраняется.
+
+### 6.1 Создать базу и таблицы
+
+```powershell
+psql -U postgres -d postgres -c "CREATE DATABASE urbanflow_learning;"
+psql -U postgres -d urbanflow_learning -f sql/0001_create_schema.sql
+psql -U postgres -d urbanflow_learning -f sql/0002_create_tables.sql
+```
+
+`CREATE DATABASE` нельзя выполнять внутри транзакции; при повторном запуске команда завершится
+ошибкой «database already exists» — это ожидаемо, база не удаляется. Если база уже создана,
+этот шаг пропускается.
+
+### 6.2 Экспортировать sample в CSV
+
+```bash
+python -m urbanflow.sample_export
+```
+
+Создаёт `data/samples/yellow_tripdata_2024-01-19.csv`: 95 951 строка, 19 колонок, `NULL` — пустое
+поле. Экспорт механический: только snake_case имён колонок, без очистки и валидации данных.
+
+### 6.3 Загрузить данные
+
+```bash
+psql -U postgres -d urbanflow_learning -f sql/load_yellow_trips.sql
+psql -U postgres -d urbanflow_learning -f sql/load_taxi_zones.sql
+```
+
+`\copy` читает файлы на клиентской машине, поэтому команды выполняются из корня репозитория.
+
+### 6.4 Проверить результат
+
+```bash
+psql -U postgres -d urbanflow_learning -c "SELECT version();"
+psql -U postgres -d urbanflow_learning -c "SELECT count(*) FROM learning.yellow_trips;"
+psql -U postgres -d urbanflow_learning -c "SELECT count(*) FROM learning.taxi_zones;"
+psql -U postgres -d urbanflow_learning -c "SELECT min(tpep_pickup_datetime), max(tpep_pickup_datetime) FROM learning.yellow_trips;"
+```
+
+Ожидаемые результаты:
+
+- `version()` — содержит `18.3`;
+- поездки — `95951`;
+- зоны — по фактическому CSV (265 строк);
+- min/max `tpep_pickup_datetime` — внутри `2024-01-19`;
+- повторный запуск загрузки не увеличивает количество строк.
+
+Учебные SQL-задания находятся в [sql/exercises/01-sql-basics.md](../../sql/exercises/01-sql-basics.md).
+
 ## Восстановление после нового клонирования
 
 Каталог `downloads/` намеренно не входит в репозиторий. После нового клонирования:
@@ -149,7 +208,6 @@ sha256: 647d766df055a57a38051f6bf919a80037fe54e553f5bd02d073cf7e58008ba4
 
 ## Пока не реализовано
 
-На текущем этапе отсутствуют команды profiling, загрузки в PostgreSQL и запуска batch pipeline.
-Они будут добавлены в этот runbook только после появления соответствующего кода и проверенного
-сценария. Наличие целевых компонентов в архитектурных документах не означает, что их уже можно
-запускать.
+На текущем этапе отсутствуют команды profiling и запуска batch pipeline. Они будут добавлены в
+этот runbook только после появления соответствующего кода и проверенного сценария. Наличие
+целевых компонентов в архитектурных документах не означает, что их уже можно запускать.

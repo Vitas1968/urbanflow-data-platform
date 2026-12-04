@@ -38,7 +38,10 @@
 - [Reproducible source samples](docs/data/samples/README.md) — правила выборки, генератор и
   проверяемые метаданные локальных samples.
 - [Local development runbook](docs/runbooks/local-development.md) — подготовка Python-окружения,
-  загрузка и проверка исходных данных, текущие команды запуска и границы реализованного сценария.
+  загрузка и проверка исходных данных, локальная PostgreSQL-база для SQL-практики, команды
+  запуска и границы реализованного сценария.
+- [SQL practice](sql/exercises/01-sql-basics.md) — учебные SQL-задания Stage 0 и версионированные
+  файлы схемы и таблиц локальной базы `urbanflow_learning`.
 
 Новые ADR, contracts, benchmark reports, manifests и runbooks добавляются только по мере
 появления соответствующего решения или этапа и затем связываются с профильным документом и
