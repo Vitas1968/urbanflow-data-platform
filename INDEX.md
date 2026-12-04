@@ -35,6 +35,8 @@
   воспроизводимых измерений и будущих workload budgets.
 - [Source manifests](docs/data/manifests/README.md) — зафиксированные snapshots NYC TLC,
   checksums, schema fingerprints и команды их пересчёта.
+- [Local development runbook](docs/runbooks/local-development.md) — подготовка Python-окружения,
+  загрузка и проверка исходных данных, текущие команды запуска и границы реализованного сценария.
 
 Новые ADR, contracts, benchmark reports, manifests и runbooks добавляются только по мере
 появления соответствующего решения или этапа и затем связываются с профильным документом и

@@ -88,6 +88,10 @@ products, архитектурные принципы, SLO, учебные эт�
     ruff check .
     pytest
 
+Исходные данные для команды `urbanflow` и начальных проверок не нужны. Перед созданием sample и
+profiling их необходимо скачать и проверить по инструкции
+[локального запуска](docs/runbooks/local-development.md).
+
 ## Текущая структура
 
     src/urbanflow/       Минимальный пакет Python
@@ -96,6 +100,7 @@ products, архитектурные принципы, SLO, учебные эт�
                          Профильная проектная документация
     docs/adr/            Архитектурные решения
     docs/benchmarks/     Метаданные воспроизводимых измерений
+    docs/runbooks/       Инструкции локального запуска и восстановления
     .github/workflows/   Непрерывная интеграция
 
 Целевая структура компонентов создаётся постепенно. Пустые каталоги для инфраструктуры,
@@ -108,6 +113,7 @@ products, архитектурные принципы, SLO, учебные эт�
 - [Product Requirements](docs/requirements/product-requirements.md)
 - [Source Catalog](docs/data/source-catalog.md)
 - [Source manifests](docs/data/manifests/README.md)
+- [Локальный запуск](docs/runbooks/local-development.md)
 - [Data Product Catalog](docs/data/data-product-catalog.md)
 - [Architecture Overview v0.2](docs/architecture/urbanflow-architecture-overview-v0.2.md)
 - [Non-functional Requirements](docs/requirements/non-functional-requirements.md)

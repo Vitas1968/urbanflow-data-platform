@@ -2,6 +2,9 @@
 
 This directory records immutable metadata for the NYC TLC source snapshots used by UrbanFlow.
 
+Download commands, required local paths and SHA-256 verification are documented in the
+[local development runbook](../../runbooks/local-development.md).
+
 ## Parquet reader
 
 PyArrow 26.0.1 is the smallest suitable tool for the current task: `pyarrow.parquet.read_schema`
