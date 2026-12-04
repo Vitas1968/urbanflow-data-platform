@@ -1,0 +1,14 @@
+{
+  "source_id": "nyc_tlc_taxi_zones",
+  "source_owner": "New York City Taxi and Limousine Commission",
+  "source_url": "https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv",
+  "source_version_or_period": "2026-12-04",
+  "retrieved_at": "2026-12-04T02:18:10.675368Z",
+  "file_name": "taxi_zone_lookup.csv",
+  "content_type": "text/csv",
+  "byte_size": 12331,
+  "sha256": "1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed",
+  "schema_fingerprint": "8f19461df2e697098d7f629c0156003cf4f0dada91a26778c598014f074e2a0d",
+  "timezone_assumption": "not applicable",
+  "terms_or_license_reference": "NYC Open Data: public resource, no license restrictions — https://opendata.cityofnewyork.us/wp-content/uploads/NYC_OpenData_TechnicalStandardsManual.pdf"
+}

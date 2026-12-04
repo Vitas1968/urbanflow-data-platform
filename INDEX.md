@@ -33,6 +33,8 @@
 - [ADR template](docs/adr/0000-template.md) — шаблон решения, альтернатив, последствий и проверки.
 - [Machine profile](docs/benchmarks/machine-profile-template.md) — паспорт контрольной машины для
   воспроизводимых измерений и будущих workload budgets.
+- [Source manifests](docs/data/manifests/README.md) — зафиксированные snapshots NYC TLC,
+  checksums, schema fingerprints и команды их пересчёта.
 
 Новые ADR, contracts, benchmark reports, manifests и runbooks добавляются только по мере
 появления соответствующего решения или этапа и затем связываются с профильным документом и

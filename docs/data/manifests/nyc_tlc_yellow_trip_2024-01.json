@@ -1,0 +1,14 @@
+{
+  "source_id": "nyc_tlc_yellow_trip",
+  "source_owner": "New York City Taxi and Limousine Commission",
+  "source_url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet",
+  "source_version_or_period": "2024-01",
+  "retrieved_at": "2026-12-04T02:16:10.555045Z",
+  "file_name": "yellow_tripdata_2024-01.parquet",
+  "content_type": "application/vnd.apache.parquet",
+  "byte_size": 49961641,
+  "sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+  "schema_fingerprint": "a50825ebe04cf694202da90f3fdc31e40606097c6b278f102e078da27494d493",
+  "timezone_assumption": "America/New_York",
+  "terms_or_license_reference": "NYC Open Data: public resource, no license restrictions — https://opendata.cityofnewyork.us/wp-content/uploads/NYC_OpenData_TechnicalStandardsManual.pdf"
+}

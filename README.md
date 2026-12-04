@@ -107,6 +107,7 @@ products, архитектурные принципы, SLO, учебные эт�
 - [Актуальный Master Plan v1.7](docs/urbanflow-data-platform-master-plan-v1.7.md)
 - [Product Requirements](docs/requirements/product-requirements.md)
 - [Source Catalog](docs/data/source-catalog.md)
+- [Source manifests](docs/data/manifests/README.md)
 - [Data Product Catalog](docs/data/data-product-catalog.md)
 - [Architecture Overview v0.2](docs/architecture/urbanflow-architecture-overview-v0.2.md)
 - [Non-functional Requirements](docs/requirements/non-functional-requirements.md)

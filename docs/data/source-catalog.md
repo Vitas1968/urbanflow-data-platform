@@ -2,9 +2,9 @@
 
 | Параметр | Значение |
 |---|---|
-| Версия | 1.1 |
+| Версия | 1.2 |
 | Статус | актуальный каталог проверенных и кандидатных источников |
-| Дата | 2026-12-02 |
+| Дата | 2026-12-04 |
 | Владелец продуктового scope | [Product Requirements](../requirements/product-requirements.md) |
 | Источник фактического состояния | [Project Status](../project-status.md) |
 
@@ -35,10 +35,11 @@ UrbanFlow использует только публично доступные 
 | Свойство | Решение |
 |---|---|
 | Source ID | `nyc_tlc_yellow_trip` |
-| Статус | проверен; фактическое подключение ожидает выбора периода и profiling |
+| Статус | проверен; snapshot 2024-01 получен и зафиксирован manifest; подключение ожидает profiling |
 | Владелец | New York City Taxi and Limousine Commission |
 | Получение | [TLC Trip Record Data](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) |
 | Схема | [Yellow Taxi Data Dictionary](https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf) |
+| Текущий snapshot | [Yellow Taxi 2024-01](manifests/nyc_tlc_yellow_trip_2024-01.json) |
 | Формат | месячные Parquet-файлы |
 | Начальный объём | один неизменный месяц для Foundation, profiling и Batch MVP |
 | ML-объём | предварительно 12 последовательных месяцев для baseline Release 1.0 |
@@ -65,9 +66,10 @@ profiling выбранного месяца и фиксируется ADR. Со�
 | Свойство | Решение |
 |---|---|
 | Source ID | `nyc_tlc_taxi_zones` |
-| Статус | проверен; конкретный snapshot ещё не подключён |
+| Статус | проверен; snapshot 2026-12-04 получен и зафиксирован manifests; подключение ожидает profiling |
 | Владелец | New York City Taxi and Limousine Commission |
 | Получение | lookup CSV и геометрия на [странице TLC](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) |
+| Текущий snapshot | [lookup CSV](manifests/nyc_tlc_taxi_zones_2026-12-04_taxi_zone_lookup.json) и [геометрия ZIP](manifests/nyc_tlc_taxi_zones_2026-12-04_taxi_zones.json) |
 | Назначение | обогащение `PULocationID` и `DOLocationID`, пространственная привязка хабов |
 
 Taxi Zones приблизительно представляют городские районы. Привязка поездки к зоне не является
@@ -183,7 +185,10 @@ PostgreSQL не является каноническим хранилищем �
 `total_amount` — начисленная пассажиру сумма; это не чистый доход и не прибыль компании, а
 наличные чаевые в ней не представлены полностью.
 
-## Manifest подключённого источника
+## Manifests полученных snapshots
+
+Текущие manifests и команды пересчёта schema fingerprints собраны в
+[каталоге source manifests](manifests/README.md).
 
 Для каждого фактически полученного snapshot обязательны:
 
