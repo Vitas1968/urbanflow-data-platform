@@ -37,6 +37,9 @@
   checksums, schema fingerprints и команды их пересчёта.
 - [Reproducible source samples](docs/data/samples/README.md) — правила выборки, генератор и
   проверяемые метаданные локальных samples.
+- [Profiling Yellow Taxi](docs/data/profiling/nyc_tlc_yellow_trip_2024-01.md) — подтверждённые
+  метрики полного snapshot; [машинный JSON](docs/data/profiling/nyc_tlc_yellow_trip_2024-01.json)
+  и команда воспроизводимого запуска находятся рядом с отчётом и в local development runbook.
 - [Local development runbook](docs/runbooks/local-development.md) — подготовка Python-окружения,
   загрузка и проверка исходных данных, локальная PostgreSQL-база для SQL-практики, команды
   запуска и границы реализованного сценария.

@@ -2,7 +2,7 @@
 
 | Параметр | Значение |
 |---|---|
-| Версия | 1.2 |
+| Версия | 1.3 |
 | Статус | актуальный каталог проверенных и кандидатных источников |
 | Дата | 2026-12-04 |
 | Владелец продуктового scope | [Product Requirements](../requirements/product-requirements.md) |
@@ -35,11 +35,12 @@ UrbanFlow использует только публично доступные 
 | Свойство | Решение |
 |---|---|
 | Source ID | `nyc_tlc_yellow_trip` |
-| Статус | проверен; snapshot 2024-01 получен и зафиксирован manifest; подключение ожидает profiling |
+| Статус | подключён; snapshot 2024-01 зафиксирован manifest и проверен profiling |
 | Владелец | New York City Taxi and Limousine Commission |
 | Получение | [TLC Trip Record Data](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) |
 | Схема | [Yellow Taxi Data Dictionary](https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf) |
 | Текущий snapshot | [Yellow Taxi 2024-01](manifests/nyc_tlc_yellow_trip_2024-01.json) |
+| Profiling | [Отчёт за 2024-01](profiling/nyc_tlc_yellow_trip_2024-01.md) и [машинный JSON](profiling/nyc_tlc_yellow_trip_2024-01.json) |
 | Формат | месячные Parquet-файлы |
 | Начальный объём | один неизменный месяц для Foundation, profiling и Batch MVP |
 | ML-объём | предварительно 12 последовательных месяцев для baseline Release 1.0 |
@@ -49,6 +50,14 @@ UrbanFlow использует только публично доступные 
 данные поступают от технологических поставщиков и не гарантирует их точность. Схема меняется по
 годам: например, для данных с 2025 года добавлен `cbd_congestion_fee`. Поэтому schema version
 привязывается к конкретным файлам, а не только к названию Yellow Taxi.
+
+Подтверждённый profiling snapshot содержит 2 964 624 строки и 19 колонок. Время посадки лежит в
+диапазоне `2002-12-31 22:59:39` — `2024-02-01 00:01:15`: 18 строк находятся вне января 2024 года,
+а в 56 строках высадка раньше посадки. `passenger_count` содержит 140 162 `NULL` (4,727817%),
+`trip_distance` — 60 371 нулевое значение и экстремальный максимум 312 722,3; отрицательных
+`total_amount` — 35 504. Полных дубликатов и групп совпадений по утверждённому диагностическому
+набору не обнаружено. Эти значения являются измеренными отклонениями и не становятся правилами
+очистки или доказанными ошибками до утверждения canonical schema и data-quality contract.
 
 TLC не публикует авторитетный уникальный идентификатор поездки. Определение `source_record_id`,
 `event_id`, правил повторной загрузки и обработки исправленных файлов принимается только после
