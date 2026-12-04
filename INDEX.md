@@ -35,6 +35,8 @@
   воспроизводимых измерений и будущих workload budgets.
 - [Source manifests](docs/data/manifests/README.md) — зафиксированные snapshots NYC TLC,
   checksums, schema fingerprints и команды их пересчёта.
+- [Reproducible source samples](docs/data/samples/README.md) — правила выборки, генератор и
+  проверяемые метаданные локальных samples.
 - [Local development runbook](docs/runbooks/local-development.md) — подготовка Python-окружения,
   загрузка и проверка исходных данных, текущие команды запуска и границы реализованного сценария.
 

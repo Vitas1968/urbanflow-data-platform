@@ -1,0 +1,18 @@
+{
+  "sample_id": "nyc_tlc_yellow_trip_2024-01-19",
+  "source_manifest": "../manifests/nyc_tlc_yellow_trip_2024-01.json",
+  "source_sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+  "selection": {
+    "column": "tpep_pickup_datetime",
+    "start_inclusive": "2024-01-19T00:00:00",
+    "end_exclusive": "2024-01-20T00:00:00"
+  },
+  "generator": "python -m urbanflow.sample",
+  "pyarrow_version": "26.0.1",
+  "local_path": "data/samples/yellow_tripdata_2024-01-19.parquet",
+  "row_count": 95951,
+  "column_count": 19,
+  "byte_size": 1974470,
+  "sha256": "647d766df055a57a38051f6bf919a80037fe54e553f5bd02d073cf7e58008ba4",
+  "schema_fingerprint": "a50825ebe04cf694202da90f3fdc31e40606097c6b278f102e078da27494d493"
+}

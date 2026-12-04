@@ -113,6 +113,7 @@ profiling их необходимо скачать и проверить по и
 - [Product Requirements](docs/requirements/product-requirements.md)
 - [Source Catalog](docs/data/source-catalog.md)
 - [Source manifests](docs/data/manifests/README.md)
+- [Reproducible source samples](docs/data/samples/README.md)
 - [Локальный запуск](docs/runbooks/local-development.md)
 - [Data Product Catalog](docs/data/data-product-catalog.md)
 - [Architecture Overview v0.2](docs/architecture/urbanflow-architecture-overview-v0.2.md)
