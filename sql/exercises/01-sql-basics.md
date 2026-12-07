@@ -1,5 +1,11 @@
 # SQL-практика Stage 0 — базовые задания
 
+## Сайты с упражнениями по SQL
+
+https://sql-academy.org/ru
+
+https://sql-ex.ru/index.php
+
 Таблицы: `learning.yellow_trips` (95 951 поездка за 2024-01-19) и `learning.taxi_zones`
 (справочник зон). Все временные метки — локальное время зоны `America/New_York`, хранимое
 без таймзоны. Этот набор выполняется **без индексов**; `EXPLAIN ANALYZE` и создание индексов —
