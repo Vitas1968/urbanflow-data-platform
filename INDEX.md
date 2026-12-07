@@ -31,6 +31,9 @@
 
 - [README](README.md) — краткий обзор, локальная разработка и навигация.
 - [ADR template](docs/adr/0000-template.md) — шаблон решения, альтернатив, последствий и проверки.
+- [ADR-0001: Trip identity](docs/adr/0001-trip-identity.md) — принятая модель
+  `source_record_id`, `event_id` и диагностического `business_fingerprint` для NYC TLC Yellow
+  Taxi.
 - [Machine profile](docs/benchmarks/machine-profile-template.md) — паспорт контрольной машины для
   воспроизводимых измерений и будущих workload budgets.
 - [Source manifests](docs/data/manifests/README.md) — зафиксированные snapshots NYC TLC,
