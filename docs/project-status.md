@@ -1,6 +1,6 @@
 # Статус проекта UrbanFlow
 
-Актуальность сверки: **4 декабря 2026 года**.
+Актуальность сверки: **7 декабря 2026 года**.
 
 Этот документ является единственным источником фактического состояния задач проекта. Master Plan
 определяет порядок и приоритеты, а специализированные документы — подробные требования своей
@@ -37,7 +37,7 @@
 | 3 | Скачать один месяц Yellow Taxi и Taxi Zones | **Выполнено** | Получены Yellow Taxi за январь 2024 года и snapshot Taxi Zones от 2026-12-04. В [каталоге манифестов](data/manifests/README.md) зафиксированы официальные URL, время получения, размеры, SHA-256, schema fingerprints, timezone assumption и условия использования; [runbook локального запуска](runbooks/local-development.md) фиксирует пути, команды повторной загрузки и проверку SHA-256. Владелец подтвердил пересчёт fingerprints и валидность JSON. Profiling остаётся отдельной задачей 5. |
 | 4 | Создать воспроизводимый sample для tests | **Выполнено** | [Генератор](../src/urbanflow/sample.py) воспроизводимо выбирает 95 951 поездку за 2024-01-19 из snapshot с проверкой его SHA-256. [Sample manifest](data/samples/yellow_tripdata_2024-01-19.json) фиксирует временной полуинтервал, PyArrow 26.0.1, размер и checksum локального Parquet; [unit test](../tests/unit/test_sample.py) проверяет включённую нижнюю и исключённую верхнюю границы. Владелец повторно создал sample с ожидаемым SHA-256, проверил JSON, Ruff и точечный pytest. |
 | 5 | Выполнить profiling | **Выполнено** | [Profiler](../src/urbanflow/profiling.py) воспроизводимо проверяет checksum, schema fingerprint и обязательные колонки полного Yellow Taxi snapshot, затем создаёт [машинный JSON](data/profiling/nyc_tlc_yellow_trip_2024-01.json) и [читаемый отчёт](data/profiling/nyc_tlc_yellow_trip_2024-01.md) с типами и русскими описаниями колонок и метрик. Владелец подтвердил полный запуск: `2964624` строки, `19` колонок, валидный JSON, Ruff, `5 passed` и идентичные SHA-256 отчётов после повторного запуска. |
-| 6 | Зафиксировать draft canonical trip schema | Нет подтверждения | Отдельный schema artifact не найден. |
+| 6 | Зафиксировать draft canonical trip schema | **Выполнено** | Создан [Canonical Trip Schema v0.1](../contracts/canonical-trip-schema-v0.1.md): зафиксированы grain `trip_facts`, исходная и каноническая схемы, mapping 19 бизнес-полей, 12 технических полей и правила качества по profiling января 2024. Контракт имеет статус `draft`; машинная схема и ADR идентичности `event_id`/`source_record_id` отложены в отдельные задачи. |
 | 7 | Описать grain и contracts первых витрин | Нет подтверждения | Каталог или документы data contracts не найдены. |
 | 8 | Зафиксировать ML use case, entity, `feature_time`, target, horizon и метрику | Частично выполнено | Общий сценарий и предварительное покрытие 12 последовательных месяцев описаны в [Data Product Catalog](data/data-product-catalog.md), но отдельный проверяемый ML use-case contract отсутствует, а достижимость объёма ещё не подтверждена месячным benchmark. |
 | 9 | Описать training, scoring и prediction contracts | Нет подтверждения | Соответствующие contract artifacts не найдены. |
@@ -57,8 +57,8 @@
    отделить их от bridge и новых Data/AI-компетенций, зафиксировать персональный порядок обучения.
 2. Получить фактический результат GitHub Actions для существующего baseline. Это действие
    выполняет владелец проекта.
-3. По результатам profiling зафиксировать draft canonical trip schema и решения по временным
-   отклонениям, пропускам, экстремальным значениям и кандидатам в дубликаты.
+3. На основании draft canonical trip schema подготовить ADR модели `source_record_id`,
+   `event_id` и `business_fingerprint`, затем перейти к contracts первых витрин.
 4. Выполнить учебные SQL-задания (`sql/exercises/01-sql-basics.md`), затем перейти к индексам и
    `EXPLAIN ANALYZE` (задача 13).
 5. После появления фактических configuration keys оформить draft Runtime Contract без значений
@@ -91,3 +91,9 @@ profiling. По официальным страницам также прове�
 поездок с отсутствующей зоной `0`; `ruff check .` и `pytest` (`4 passed`) выполнены владельцем.
 Полный набор автоматических тестов и GitHub Actions в рамках этой сверки не запускался; их
 успешность не заявляется.
+
+Создан [Canonical Trip Schema v0.1](../contracts/canonical-trip-schema-v0.1.md) со статусом
+`draft`: документ фиксирует 12 технических и 19 бизнес-полей, mapping исходной схемы TLC,
+временную семантику и решения для пропусков, временных нарушений, отрицательных, нулевых и
+экстремальных значений и кандидатов в дубликаты. Машинная схема, реализация quality rules и
+quarantine, а также ADR идентичности в эту сверку не входят.

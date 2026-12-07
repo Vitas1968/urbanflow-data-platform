@@ -40,6 +40,8 @@
 - [Profiling Yellow Taxi](docs/data/profiling/nyc_tlc_yellow_trip_2024-01.md) — подтверждённые
   метрики полного snapshot; [машинный JSON](docs/data/profiling/nyc_tlc_yellow_trip_2024-01.json)
   и команда воспроизводимого запуска находятся рядом с отчётом и в local development runbook.
+- [Canonical Trip Schema v0.1](contracts/canonical-trip-schema-v0.1.md) — draft канонической
+  схемы `trip_facts`, mapping полей и правила качества данных для Yellow Taxi snapshot 2024-01.
 - [Local development runbook](docs/runbooks/local-development.md) — подготовка Python-окружения,
   загрузка и проверка исходных данных, локальная PostgreSQL-база для SQL-практики, команды
   запуска и границы реализованного сценария.
